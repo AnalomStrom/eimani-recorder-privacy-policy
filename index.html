@@ -5,155 +5,257 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Eimani Recorder Privacy Policy: recording permissions, local storage, Google Play services, sharing, backups, deletion and contact details.">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-  <!-- Updated color-scheme to support both light and dark -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
   <meta name="color-scheme" content="light dark">
   <title>Privacy Policy · Eimani Recorder · Analom Studio</title>
+  <link rel="icon" type="image/png" href="logo.png">
   <style>
-    /* Base Variables (Light Mode) */
-    :root { 
-      --ink: #182333; 
-      --muted: #596375; 
-      --accent: #6541ad; 
-      --paper: #f7f7f4; 
-      --line: #dfe2e7; 
-      --soft: #f4f1fa; 
-      --warning: #7b460e; 
-      --surface: #ffffff;
-      --mark-border: #ded4ef;
-      --mark-shadow: #e5dcf4;
-      --review-bg: #fff9ef;
-      --review-border: #e6d3b4;
-      --review-left: #ac7731;
-      --th-bg: #f5f6f8;
-      --contact-border: #dfd5ee;
+    :root {
+      color-scheme: light dark;
+      --ink:#1d2032;
+      --muted:#606779;
+      --accent:#6535c6;
+      --accent-hover:#4f269f;
+      --paper:#f8f9fc;
+      --surface:#fff;
+      --soft:#f1edfc;
+      --line:#e4e5ed;
+      --shadow:0 12px 40px rgb(32 24 65 / .045);
+      --card-tint:#f1ecff;
+      --review-bg:#f1f5ff;
+      --review-border:#dbe3fa;
+      --review-ink:#3b4d76;
+      --th-bg:#f7f7fc;
     }
-
-    /* Dark Mode Variables */
-    @media (prefers-color-scheme: dark) {
+    @media (prefers-color-scheme:dark) {
       :root {
-        --ink: #e2e8f0;
-        --muted: #94a3b8;
-        --accent: #a78bfa;
-        --paper: #0f172a;
-        --line: #334155;
-        --soft: #1e293b;
-        --warning: #fcd34d;
-        --surface: #1e293b;
-        --mark-border: #475569;
-        --mark-shadow: #334155;
-        --review-bg: #451a03;
-        --review-border: #78350f;
-        --review-left: #d97706;
-        --th-bg: #0f172a;
-        --contact-border: #475569;
+        --ink:#f1f1f8;
+        --muted:#b3b5ca;
+        --accent:#baa0ff;
+        --accent-hover:#d0bfff;
+        --paper:#101018;
+        --surface:#191923;
+        --soft:#242033;
+        --line:#30303f;
+        --shadow:0 12px 40px rgb(0 0 0 / .12);
+        --card-tint:#28203e;
+        --review-bg:#1c2337;
+        --review-border:#323e5c;
+        --review-ink:#c2d0f0;
+        --th-bg:#20202e;
       }
     }
-
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; scroll-padding-top:1.5rem; }
-    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.75 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-    a { color:var(--accent); text-underline-offset:.2em; overflow-wrap:anywhere; }
-    a:hover { text-decoration-thickness:2px; }
-    a:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outline-offset:5px; border-radius:3px; }
-    .skip { position:absolute; left:1rem; top:-10rem; z-index:2; padding:.7rem 1rem; background:var(--surface); }
-    .skip:focus { top:1rem; }
-    .wrap { width:min(1140px,calc(100% - 48px)); margin-inline:auto; }
-    .topbar { border-bottom:1px solid var(--line); background:var(--surface); }
-    .brand-row { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:22px 0; }
-    .brand { display:flex; align-items:center; gap:13px; text-decoration:none; color:var(--ink); }
-    .mark { width:43px; height:43px; flex:none; display:grid; place-items:center; border:1px solid var(--mark-border); border-radius:14px; background:var(--soft); }
-    .mark::after { content:""; width:17px; height:17px; background:var(--accent); border-radius:50%; box-shadow:0 0 0 5px var(--mark-shadow); }
-    .brand strong { display:block; font-size:1rem; line-height:1.3; letter-spacing:-.02em; }
-    .brand small { display:block; color:var(--muted); font-size:.78rem; line-height:1.5; }
-    .contact-link { font-size:.84rem; font-weight:650; }
-    .hero { padding:56px 0 30px; max-width:850px; }
-    .eyebrow { margin:0 0 12px; color:var(--accent); font-size:.72rem; font-weight:750; letter-spacing:.16em; text-transform:uppercase; }
-    h1 { margin:0 0 20px; font-family:Georgia,"Times New Roman",serif; font-size:clamp(2.7rem,6vw,4.6rem); line-height:1.08; font-weight:500; letter-spacing:-.045em; }
-    .intro { margin:0; max-width:720px; color:var(--muted); font-size:1.1rem; line-height:1.75; }
-    .meta { display:flex; flex-wrap:wrap; gap:14px 36px; margin:28px 0 0; }
-    .meta div { min-width:145px; }
-    .meta dt { font-size:.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
-    .meta dd { margin:3px 0 0; font-size:.87rem; font-weight:650; }
-    .review { margin:0 0 32px; padding:15px 19px; border:1px solid var(--review-border); border-left:4px solid var(--review-left); border-radius:8px; background:var(--review-bg); color:var(--warning); font-size:.86rem; line-height:1.7; }
+    *, *::before, *::after { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:110px; -webkit-text-size-adjust:100%; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.8 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    a { color:var(--accent); text-underline-offset:.22em; overflow-wrap:anywhere; }
+    a:hover { color:var(--accent-hover); }
+    :focus-visible { outline:3px solid var(--accent); outline-offset:5px; border-radius:4px; }
+    .skip { position:absolute; left:20px; top:-100px; z-index:10; padding:12px 18px; border-radius:8px; background:var(--surface); box-shadow:var(--shadow); }
+    .skip:focus { top:14px; }
+    .wrap { width:min(1184px,calc(100% - 64px)); margin-inline:auto; }
+    .topbar { position:sticky; top:0; z-index:5; border-bottom:1px solid var(--line); background:var(--surface); }
+    .brand-row { display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:88px; }
+    .brand { display:flex; align-items:center; gap:12px; color:var(--ink); text-decoration:none; }
+    .brand img { display:block; width:44px; height:44px; border-radius:13px; flex:none; transition:transform .25s ease; }
+    .brand:hover img { transform:rotate(-4deg) scale(1.04); }
+    .brand strong { display:block; font-size:1rem; line-height:1.4; font-weight:750; letter-spacing:-.035em; }
+    .brand small { display:block; color:var(--muted); font-size:.72rem; letter-spacing:.035em; }
+    .header-nav { display:flex; align-items:center; gap:30px; font-size:.82rem; font-weight:650; }
+    .header-nav a { text-decoration:none; }
+    .nav-policy { color:var(--muted); }
+    .contact-link { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:42px; padding:8px 17px; border:1px solid var(--line); border-radius:10px; color:var(--ink); background:var(--surface); }
+    .contact-link:hover { border-color:var(--accent); color:var(--accent); }
+    .hero { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr); align-items:center; gap:60px; padding:64px 0 36px; }
+    .eyebrow { display:flex; align-items:center; gap:9px; margin:0 0 20px; color:var(--accent); font-size:.66rem; font-weight:750; letter-spacing:.15em; text-transform:uppercase; }
+    .eyebrow::before { content:""; width:7px; height:7px; border-radius:50%; background:#ff4557; flex:none; box-shadow:0 0 0 4px rgb(255 69 87 / .09); }
+    h1 { margin:0 0 22px; font-size:clamp(2.7rem,5.5vw,4.75rem); line-height:1.06; font-weight:780; letter-spacing:-.065em; }
+    .hero-period { color:var(--accent); }
+    .intro { max-width:600px; margin:0; color:var(--muted); font-size:1.03rem; line-height:1.85; }
+    .hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:22px; margin-top:26px; }
+    .primary-link { display:inline-flex; align-items:center; gap:22px; min-height:46px; padding:11px 18px; border:1px solid transparent; border-radius:10px; background:#6535c6; color:#fff; font-size:.8rem; font-weight:700; text-decoration:none; }
+    .primary-link { transition:transform .2s ease,background .2s ease,box-shadow .2s ease; }
+    .primary-link:hover { color:#fff; background:#4f269f; transform:translateY(-2px); box-shadow:0 6px 18px rgb(101 53 198 / .2); }
+    .primary-link:active { transform:translateY(0); }
+    .secondary-link { display:inline-flex; align-items:center; min-height:44px; color:var(--muted); font-size:.8rem; font-weight:600; text-decoration:none; }
+    .secondary-link:hover { color:var(--accent); }
+    .hero-card { position:relative; overflow:hidden; padding:30px; min-height:272px; border:1px solid var(--line); border-radius:24px; background:var(--card-tint); }
+    .hero-card::before, .hero-card::after { position:absolute; width:250px; height:250px; border:1px solid rgb(139 104 218 / .16); border-radius:50%; content:""; pointer-events:none; }
+    .hero-card::before { right:-95px; top:-100px; }
+    .hero-card::after { right:-65px; top:-70px; }
+    .card-top { display:flex; align-items:center; justify-content:space-between; gap:14px; position:relative; }
+    .card-label { color:var(--accent); font-size:.6rem; font-weight:750; letter-spacing:.15em; text-transform:uppercase; }
+    .card-top img { display:block; width:64px; height:64px; border-radius:18px; box-shadow:0 5px 15px rgb(20 18 40 / .1); }
+    .hero-card h2 { position:relative; margin:25px 0 20px; font-size:1.9rem; line-height:1.18; font-weight:740; letter-spacing:-.045em; }
+    .card-foot { display:flex; gap:7px; align-items:center; color:var(--muted); font-size:.68rem; }
+    .card-foot svg { flex:none; color:var(--accent); }
+    .meta { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:0 0 28px; padding:22px 26px; border:1px solid var(--line); border-radius:14px; background:var(--surface); box-shadow:var(--shadow); }
+    .meta div { padding-inline:22px; border-left:1px solid var(--line); }
+    .meta div:first-child { padding-left:0; border:0; }
+    .meta dt { font-size:.62rem; color:var(--muted); text-transform:uppercase; letter-spacing:.1em; font-weight:650; }
+    .meta dd { margin:4px 0 0; font-size:.79rem; font-weight:650; }
+    .review { display:flex; align-items:flex-start; gap:13px; margin:0 0 38px; padding:18px 20px; border:1px solid var(--review-border); border-radius:12px; background:var(--review-bg); color:var(--review-ink); font-size:.79rem; line-height:1.8; }
+    .review svg { margin-top:3px; flex:none; }
     .review strong { font-weight:750; }
     .review a { color:inherit; }
-    .layout { display:grid; grid-template-columns:215px minmax(0,1fr); align-items:start; gap:40px; padding-bottom:50px; }
-    .contents { position:sticky; top:24px; padding-top:5px; font-size:.8rem; }
-    .contents summary { cursor:pointer; font-weight:750; color:var(--ink); padding:9px 0; }
-    .contents ol { margin:10px 0 0; padding:0; list-style:none; counter-reset:contents; }
-    .contents li { counter-increment:contents; }
-    .contents a { display:flex; align-items:baseline; gap:9px; padding:7px 0; color:var(--muted); text-decoration:none; line-height:1.55; }
-    .contents a::before { content:counter(contents,decimal-leading-zero); flex:0 0 2ch; white-space:nowrap; color:var(--accent); font-size:.66rem; font-variant-numeric:tabular-nums; }
-    .contents a:hover { color:var(--accent); text-decoration:underline; }
-    article { min-width:0; padding:8px 42px 26px; border:1px solid var(--line); border-radius:18px; background:var(--surface); }
-    section { padding:29px 0; scroll-margin-top:24px; }
+    .layout { display:grid; grid-template-columns:230px minmax(0,1fr); align-items:start; gap:34px; padding-bottom:64px; }
+    .contents { position:sticky; top:112px; padding:4px 0; font-size:.77rem; }
+    .contents summary { cursor:pointer; font-weight:750; padding:9px 0 15px; }
+    .contents ol { margin:6px 0 0; padding:0; list-style:none; counter-reset:contents; }
+    .contents li { margin:0; counter-increment:contents; }
+    .contents a { display:flex; align-items:baseline; gap:12px; padding:9px 10px; margin-left:-10px; border-radius:7px; color:var(--muted); text-decoration:none; line-height:1.5; transition:background .15s,color .15s; }
+    .contents a::before { content:counter(contents,decimal-leading-zero); flex:0 0 2ch; color:var(--accent); font-size:.62rem; font-variant-numeric:tabular-nums; }
+    .contents a:hover { color:var(--accent); background:var(--soft); }
+    .sidebar-note { margin:22px 10px 0 0; padding:17px 16px; border:1px solid var(--line); border-radius:10px; font-size:.72rem; line-height:1.7; color:var(--muted); }
+    .sidebar-note strong { display:block; margin-bottom:4px; color:var(--ink); }
+    .sidebar-note a { display:inline-flex; align-items:center; min-height:36px; font-weight:650; }
+    article { min-width:0; padding:4px 42px 15px; border:1px solid var(--line); border-radius:18px; background:var(--surface); box-shadow:var(--shadow); }
+    section { padding:34px 0; }
     section + section { border-top:1px solid var(--line); }
-    h2 { margin:0 0 17px; font-size:1.27rem; line-height:1.4; font-weight:700; letter-spacing:-.025em; }
-    h2 span { display:block; margin-bottom:8px; font-size:.67rem; letter-spacing:.12em; font-weight:700; color:var(--accent); }
-    h3 { margin:22px 0 9px; font-size:.98rem; line-height:1.5; }
-    p { margin:0 0 15px; }
+    h2 { margin:0 0 20px; font-size:1.35rem; line-height:1.45; font-weight:730; letter-spacing:-.035em; }
+    h2 span { display:block; margin-bottom:10px; font-size:.6rem; letter-spacing:.13em; font-weight:750; color:var(--accent); text-transform:uppercase; }
+    h3 { margin:24px 0 10px; font-size:1rem; line-height:1.55; letter-spacing:-.015em; }
+    p { margin:0 0 16px; }
     p:last-child { margin-bottom:0; }
-    ul, ol { padding-left:1.3rem; margin:12px 0 17px; }
-    li { margin:7px 0; }
+    article p, article li { font-size:.89rem; line-height:1.9; }
+    ul, ol { padding-left:1.3rem; margin:12px 0 18px; }
+    li { margin:9px 0; }
     strong { font-weight:680; }
-    code { font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.83em; overflow-wrap:anywhere; }
-    .note { margin:20px 0; padding:17px 19px; background:var(--soft); border-radius:8px; font-size:.9rem; }
-    table { width:100%; margin:19px 0; border-collapse:collapse; table-layout:fixed; font-size:.86rem; line-height:1.65; }
-    th, td { padding:13px 12px; vertical-align:top; text-align:left; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
-    th { background:var(--th-bg); font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
-    th:first-child { width:33%; }
+    code { padding:2px 4px; border-radius:4px; background:var(--soft); font: .84em ui-monospace,SFMono-Regular,Consolas,monospace; overflow-wrap:anywhere; }
+    .note { margin:22px 0; padding:18px 20px; background:var(--soft); border-left:3px solid var(--accent); border-radius:0 9px 9px 0; font-size:.86rem; }
+    table { width:100%; margin:22px 0; border-collapse:separate; border-spacing:0; table-layout:fixed; font-size:.8rem; line-height:1.8; border:1px solid var(--line); border-radius:9px; overflow:hidden; }
+    caption { text-align:left; padding-bottom:12px; }
+    th, td { padding:14px 15px; vertical-align:top; text-align:left; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+    th { background:var(--th-bg); font-size:.62rem; color:var(--muted); text-transform:uppercase; letter-spacing:.055em; font-weight:700; }
+    th:first-child { width:31%; }
     td:first-child { font-weight:650; }
-    .technical { border:1px solid var(--line); padding:12px 15px; border-radius:8px; font-size:.84rem; }
-    .technical summary { cursor:pointer; font-weight:650; }
+    tbody tr:last-child td { border-bottom:0; }
+    .technical { border:1px solid var(--line); padding:14px 17px; border-radius:10px; font-size:.82rem; }
+    .technical summary { cursor:pointer; font-weight:650; min-height:24px; }
+    .technical[open] summary { margin-bottom:15px; }
     .technical ul { margin-bottom:0; }
-    .contact-box { padding:22px; margin:20px 0; border:1px solid var(--contact-border); background:var(--soft); border-radius:10px; }
+    .contact-box { position:relative; padding:23px; margin:22px 0; border:1px solid var(--line); background:var(--soft); border-radius:12px; }
     .contact-box strong, .contact-box a { display:block; }
-    .contact-box a { margin-top:6px; font-size:1.02rem; }
-    .fine { color:var(--muted); font-size:.84rem; }
-    footer { border-top:1px solid var(--line); padding:24px 0 32px; color:var(--muted); font-size:.79rem; }
-    .footer-row { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px 24px; }
+    .contact-box strong { font-size:.85rem; }
+    .contact-box a { margin-top:7px; font-size:1.05rem; font-weight:650; }
+    .fine { color:var(--muted); font-size:.79rem; }
+    footer { border-top:1px solid var(--line); padding:30px 0; background:var(--surface); color:var(--muted); font-size:.72rem; }
+    .footer-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px; }
+    .footer-brand { display:flex; align-items:center; gap:10px; }
+    .footer-brand img { width:30px; height:30px; border-radius:9px; }
     .footer-links { display:flex; gap:22px; flex-wrap:wrap; }
-    @media (max-width:850px) {
+    .footer-links a { display:inline-flex; align-items:center; min-height:36px; text-decoration:none; color:var(--muted); }
+    .footer-links a:hover { color:var(--accent); }
+    @media (max-width:1000px) {
+      .hero { gap:30px; }
+      .hero-card { padding:24px; }
+      .layout { grid-template-columns:200px minmax(0,1fr); gap:24px; }
+      article { padding-inline:28px; }
+      .meta div { padding-inline:14px; }
+    }
+    @media (max-width:800px) {
+      html { scroll-padding-top:100px; }
+      .wrap { width:calc(100% - 40px); }
+      .brand-row { min-height:76px; }
+      .hero { padding-top:40px; gap:24px; grid-template-columns:minmax(0,1.3fr) minmax(220px,1fr); }
+      h1 { font-size:3rem; }
+      .hero-card { min-height:240px; padding:20px; }
+      .hero-card h2 { font-size:1.6rem; }
+      .card-top img { width:52px; height:52px; border-radius:15px; }
+      .intro { font-size:.92rem; }
+      .meta { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 0; }
+      .meta div:nth-child(3) { padding-left:0; border:0; }
       .layout { grid-template-columns:1fr; gap:22px; }
-      .contents { position:static; padding:12px 18px; background:var(--surface); border:1px solid var(--line); border-radius:10px; }
+      .contents { position:static; padding:12px 20px; background:var(--surface); border:1px solid var(--line); border-radius:12px; }
+      .contents summary { padding:8px 0; }
       .contents ol { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:20px; }
-      .contents li { margin:0; }
       .contents a { min-height:40px; }
+      .sidebar-note { display:none; }
       article { padding-inline:30px; }
-      .hero { padding-top:40px; }
     }
-    @media (max-width:480px) {
+    @media (max-width:560px) {
       .wrap { width:calc(100% - 32px); }
-      .brand-row { padding:18px 0; }
-      .contact-link { font-size:.77rem; }
-      .brand strong { font-size:.9rem; }
-      .hero { padding-top:32px; }
-      .intro { font-size:1rem; }
-      .meta { gap:16px 23px; }
-      .meta div { min-width:125px; }
-      article { padding:0 20px 12px; border-radius:12px; }
-      section { padding:25px 0; }
-      h2 { font-size:1.18rem; }
-      th, td { padding:11px 8px; }
-      table { font-size:.8rem; }
-      .contents { font-size:.75rem; }
-      .contents ol { column-gap:10px; }
-      .review { padding:13px 15px; }
+      .brand-row { gap:12px; min-height:74px; }
+      .brand img { width:38px; height:38px; border-radius:11px; }
+      .brand { gap:9px; }
+      .brand strong { font-size:.86rem; }
+      .brand small { font-size:.62rem; }
+      .header-nav { gap:12px; font-size:.72rem; }
+      .nav-policy { display:none; }
+      .contact-link { min-height:40px; padding:7px 11px; gap:8px; }
+      .hero { grid-template-columns:1fr; padding:34px 0 24px; gap:25px; }
+      .eyebrow { font-size:.6rem; margin-bottom:17px; }
+      h1 { font-size:clamp(2.4rem,10.8vw,3.75rem); margin-bottom:17px; }
+      .hero-actions { gap:18px; margin-top:21px; }
+      .hero-card { min-height:0; padding:20px; display:grid; grid-template-columns:minmax(0,1fr) 64px; column-gap:20px; border-radius:17px; }
+      .card-top { display:contents; }
+      .card-label { align-self:end; font-size:.56rem; }
+      .card-top img { grid-column:2; grid-row:1 / 3; align-self:center; width:64px; height:64px; border-radius:18px; }
+      .hero-card h2 { margin:10px 0 15px; font-size:1.5rem; grid-column:1; }
+      .card-foot { grid-column:1 / -1; font-size:.65rem; }
+      .meta { padding:19px 17px; margin-bottom:20px; gap:17px 0; }
+      .meta dt { font-size:.55rem; letter-spacing:.07em; }
+      .meta dd { font-size:.71rem; }
+      .meta div { padding-inline:12px; }
+      .review { padding:15px; gap:10px; margin-bottom:24px; font-size:.74rem; }
+      .review svg { width:18px; height:18px; }
+      .contents { padding:11px 15px; font-size:.7rem; }
+      .contents ol { column-gap:12px; }
+      .contents a { gap:7px; padding-block:9px; }
+      article { padding:0 20px 8px; border-radius:14px; }
+      section { padding:27px 0; }
+      h2 { font-size:1.21rem; margin-bottom:16px; }
+      article p, article li { font-size:.84rem; line-height:1.9; }
+      table { font-size:.73rem; }
+      th, td { padding:11px 9px; }
+      th { font-size:.54rem; }
+      th:first-child { width:32%; }
       .contact-box { padding:17px; }
+      .contact-box a { font-size:.89rem; }
+      .footer-row { justify-content:center; text-align:center; gap:12px; }
+      .footer-brand { font-size:.67rem; }
+      .footer-links { justify-content:center; gap:22px; }
+      .layout { padding-bottom:36px; }
     }
-    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+    @keyframes page-enter {
+      from { opacity:0; transform:translateY(14px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+    @keyframes logo-enter {
+      from { opacity:0; transform:rotate(-10deg) scale(.88); }
+      to { opacity:1; transform:rotate(0) scale(1); }
+    }
+    @keyframes section-focus {
+      0%, 30% { background:var(--soft); box-shadow:0 0 0 10px var(--soft); }
+      100% { background:transparent; box-shadow:0 0 0 0 transparent; }
+    }
+    .hero-copy { animation:page-enter .65s ease-out both; }
+    .hero-card { animation:page-enter .7s .1s ease-out both; }
+    .card-top img { animation:logo-enter .8s .2s ease-out both; }
+    .meta { animation:page-enter .65s .15s ease-out both; }
+    .review { animation:page-enter .65s .2s ease-out both; }
+    article section:target { animation:section-focus 1.4s ease-out; }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      *, *::before, *::after { animation:none !important; transition:none !important; }
+    }
     @media print {
-      body { background:#fff; font-size:10.5pt; color:#000; }
+      :root { color-scheme:light; --ink:#000; --muted:#444; --accent:#000; --surface:#fff; --soft:#f4f4f4; --line:#ccc; --th-bg:#f4f4f4; --review-bg:#fff; --review-border:#ccc; --review-ink:#000; }
+      html { scroll-padding-top:0; }
+      body { background:#fff; font-size:10.5pt; }
       .wrap { width:100%; }
-      .topbar, .contents, .footer-links, .skip { display:none; }
-      .hero { padding:0 0 20px; }
+      .topbar, .contents, .hero-card, .hero-actions, .footer-links, .skip { display:none; }
+      .hero { display:block; padding:0 0 20px; }
       h1 { font-size:30pt; }
+      .eyebrow::before { display:none; }
+      .meta { box-shadow:none; padding:15px 0; }
       .layout { display:block; }
-      article { border:0; padding:0; }
+      article { border:0; padding:0; box-shadow:none; }
+      article p, article li { font-size:10pt; }
       section { padding:18px 0; }
       h2, h3 { break-after:avoid; }
       tr, .review, .contact-box { break-inside:avoid; }
+      footer { background:#fff; }
       a { color:#000; }
     }
   </style>
@@ -163,32 +265,54 @@
   <header class="topbar">
     <div class="wrap brand-row">
       <a class="brand" href="#top" aria-label="Eimani Recorder, top of page">
-        <span class="mark" aria-hidden="true"></span>
+        <img src="logo.png" alt="" width="44" height="44">
         <span><strong>Eimani Recorder</strong><small>By Analom Studio</small></span>
       </a>
-      <a class="contact-link" href="mailto:analomstudio@gmail.com">Privacy contact</a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a class="nav-policy" href="#policy-contents">Explore policy</a>
+        <a class="contact-link" href="mailto:analomstudio@gmail.com">Contact us <span aria-hidden="true">↗</span></a>
+      </nav>
     </div>
   </header>
 
   <main class="wrap" id="content" tabindex="-1">
     <div class="hero">
-      <p class="eyebrow">Analom Studio · Privacy &amp; transparency</p>
-      <h1>Privacy Policy</h1>
-      <p class="intro">How Eimani Recorder handles screen recordings, audio, local information, Google Play services and the choices you make.</p>
-      <dl class="meta">
-        <div><dt>Effective date</dt><dd data-policy-status="effective"><time datetime="2026-10-21">21 October 2026</time></dd></div>
-        <div><dt>Source review date</dt><dd><time datetime="2026-10-21">21 October 2026</time></dd></div>
-        <div><dt>Developer</dt><dd>Analom Studio</dd></div>
-        <div><dt>Reviewed app version</dt><dd>2.1 · Version code 4</dd></div>
-      </dl>
+      <div class="hero-copy">
+        <p class="eyebrow">Analom Studio · Privacy &amp; transparency</p>
+        <h1>Privacy Policy<span class="hero-period">.</span></h1>
+        <p class="intro">How Eimani Recorder handles screen recordings, audio, local information, Google Play services and the choices you make.</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#scope">Read the policy <span aria-hidden="true">↓</span></a>
+          <a class="secondary-link" href="#contact">Have a privacy question? <span aria-hidden="true">&nbsp;↗</span></a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Eimani Recorder">
+        <div class="card-top">
+          <span class="card-label">Eimani Recorder</span>
+          <img src="logo.png" alt="Eimani Recorder app icon" width="64" height="64">
+        </div>
+        <h2>Your screen.<br>Your choices.</h2>
+        <div class="card-foot">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3 4 6v5c0 5 4 8 8 10 4-2 8-5 8-10V6l-8-3Z"/><path d="m8 12 3 3 5-6"/></svg>
+          Recording · Permissions · Privacy
+        </div>
+      </aside>
     </div>
 
+      <dl class="meta">
+        <div><dt>Originally effective</dt><dd data-policy-status="effective"><time datetime="2026-10-21">21 October 2026</time></dd></div>
+        <div><dt>Last source review</dt><dd><time datetime="2026-11-12">12 November 2026</time></dd></div>
+        <div><dt>Developer</dt><dd>Analom Studio</dd></div>
+        <div><dt>Reviewed app version</dt><dd>2.1.2 · Version code 7</dd></div>
+      </dl>
+
     <aside class="review" aria-label="Policy scope">
-      <strong>Effective from 21 October 2026.</strong> Recording features process screen content and audio on your device. Google Play services, Android backups, sharing destinations and support correspondence have separate data handling described below. <a href="#review">Read the verification limits.</a>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg>
+      <div><strong>Reviewed for Eimani Recorder 2.1.2.</strong> Recording features process screen content and audio on your device. Google Play, Firebase SDKs, Android backups, sharing destinations and support correspondence have separate data handling described below. <a href="#review">Read the verification limits.</a></div>
     </aside>
 
     <div class="layout">
-      <nav class="contents" aria-label="Privacy policy contents">
+      <nav class="contents" id="policy-contents" aria-label="Privacy policy contents">
         <details open>
           <summary>On this page</summary>
           <ol>
@@ -196,7 +320,7 @@
             <li><a href="#recording">Screen &amp; audio recording</a></li>
             <li><a href="#local-data">Local information</a></li>
             <li><a href="#permissions">Permissions &amp; access</a></li>
-            <li><a href="#services">Internet &amp; Google Play</a></li>
+            <li><a href="#services">Google Play &amp; Firebase</a></li>
             <li><a href="#sharing">Sharing recordings</a></li>
             <li><a href="#backup">Backups &amp; transfers</a></li>
             <li><a href="#deletion">Retention &amp; deletion</a></li>
@@ -208,13 +332,18 @@
             <li><a href="#review">Verification limits</a></li>
           </ol>
         </details>
+        <div class="sidebar-note">
+          <strong>A question about your data?</strong>
+          We're here to help you understand.
+          <a href="mailto:analomstudio@gmail.com">Contact Analom Studio <span aria-hidden="true">&nbsp;↗</span></a>
+        </div>
       </nav>
 
       <article aria-label="Eimani Recorder privacy policy">
         <section id="scope">
           <h2><span>01 / Overview</span>About this policy</h2>
           <p>This Privacy Policy covers <strong>Eimani Recorder</strong>, an Android screen-recording app developed by <strong>Analom Studio</strong>, with application ID <code>com.analom.eimanirecorder</code>.</p>
-          <p>The app processes recordings and related information on your device. Its recording features do not implement a recording-upload service or a developer-operated cloud library. Google Play services, Android backups, services you choose for sharing, and messages you independently send to support have separate data flows described below.</p>
+          <p>The app processes recordings and related information on your device. Its recording features do not implement a recording-upload service or a developer-operated cloud library. Google Play and Firebase SDKs, Android backups, services you choose for sharing, and messages you independently send to support have separate data flows described below.</p>
           <p>Eimani Recorder does not provide its own account-registration or sign-in system. Any Google Play account used for Google Play services is managed by Google.</p>
         </section>
 
@@ -233,14 +362,15 @@
             <thead><tr><th scope="col">Information</th><th scope="col">Purpose and handling</th></tr></thead>
             <tbody>
               <tr><td>Recording history</td><td>A local database stores titles, file paths or media URIs, timestamps, duration, file size, resolution, frame rate, bitrate, codec and format to display and manage your recordings.</td></tr>
+              <tr><td>Recording recovery</td><td>An app-private recovery record can store a recording name, file path or media URI, timestamps, recording metadata, and the saving or recovery status. The app uses these records to check unfinished outputs and present recovery options when available.</td></tr>
               <tr><td>Preferences</td><td>App-private preferences store recording options, audio levels, orientation, theme, overlay options, watermark text and related settings.</td></tr>
               <tr><td>Video previews</td><td>The app reads frames and metadata from saved recordings to display thumbnails and playback. Its thumbnail cache holds images in memory.</td></tr>
               <tr><td>Device capabilities</td><td>Android version, device model, display characteristics, audio configuration and encoder capabilities are read to choose compatible recording settings.</td></tr>
               <tr><td>Motion and drawings</td><td>Accelerometer readings support the optional shake-to-stop feature. Overlay drawings are held in memory and may appear in captured content when displayed.</td></tr>
-              <tr><td>Diagnostic logs</td><td>Android system logs can contain encoder and audio details, timing information, errors and file paths. The app does not configure a dedicated analytics or crash-report upload feature for these logs.</td></tr>
+              <tr><td>Diagnostic logs</td><td>Android system logs can contain encoder and audio details, recording settings, frame counts, sample sizes, timing, errors and file paths. The app uses these details to diagnose recording problems and does not include a dedicated upload feature for its recording logs.</td></tr>
             </tbody>
           </table>
-          <p>No Firebase Analytics, Firebase Authentication, Firestore, Crashlytics or advertising feature is configured in the reviewed release. Google Play Billing's own diagnostic transport is separate and is described next.</p>
+          <p>The reviewed Android app does not include a Firebase Analytics, Crashlytics, advertising or Firebase Authentication integration. Google Play Billing and the Firebase libraries included in this release are described below.</p>
         </section>
 
         <section id="permissions">
@@ -255,7 +385,7 @@
               <tr><td>Notifications</td><td><code>POST_NOTIFICATIONS</code> supports recording-status notifications and controls where permitted by Android.</td></tr>
               <tr><td>Foreground services</td><td>The general, media-projection and microphone foreground-service permissions support an ongoing recording session.</td></tr>
               <tr><td>Legacy storage</td><td><code>WRITE_EXTERNAL_STORAGE</code> is limited to Android 9 and below to save recordings in shared storage.</td></tr>
-              <tr><td>Network and billing</td><td><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code> and Google Play billing permission are present in the merged release configuration, including through libraries.</td></tr>
+              <tr><td>Network and billing</td><td><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code> and Google Play billing permission are present in the merged release configuration. The Firebase dependencies also declare a Google messaging receive permission. The reviewed app source does not implement push notifications from Analom Studio. Recording status notifications are generated on your device.</td></tr>
             </tbody>
           </table>
           <details class="technical">
@@ -266,10 +396,12 @@
         </section>
 
         <section id="services">
-          <h2><span>05 / External services</span>Internet access, Google Play and purchases</h2>
+          <h2><span>05 / External services</span>Internet access, Google Play and Firebase</h2>
           <p>The release app uses <strong>Google Play Billing Library 9.1.0</strong>. It connects to Google Play to query product information and existing purchase status, including on startup and when the app resumes. Network activity is therefore not limited to pressing a purchase button.</p>
           <p>Purchase handling can process product identifiers, purchase tokens, purchase state, acknowledgement status and derived entitlement information. The app's purchase snapshots and entitlement state are held in memory for purchase and access checks; the SDK's diagnostic storage is described below. The app does not present a form for card numbers or payment credentials.</p>
-          <p><strong>Live checkout is unavailable in the reviewed configuration</strong> because purchase verification is not configured. No developer-operated purchase-verification endpoint is implemented. If that changes, the policy must reflect the new data flow. Debug builds can instead store a simulated plan and expiry locally; simulation does not initiate a Google Play payment.</p>
+          <p><strong>Live checkout is unavailable in the reviewed configuration.</strong> The Android app has no active connection to a production purchase verifier and does not send purchase tokens to an Analom Studio verification service through this flow. Google Play Billing can still check product information and existing purchases. A developer test build can simulate a plan and expiry locally without starting a Google Play payment.</p>
+          <h3>Firebase and app integrity</h3>
+          <p>The release includes Firebase initialization, Cloud Functions, App Check with Google Play Integrity support, and installation-related libraries. These components support app identification and planned purchase verification. Depending on how the SDKs initialize or are used, Google can process a Firebase installation identifier and technical information about the Android platform and SDK versions. App Check can use a Play Integrity token when the integrity provider is invoked. The app's purchase flow does not currently call the Firebase purchase verifier or enable App Check through that flow. See <a href="https://firebase.google.com/docs/android/play-data-disclosure" rel="noreferrer">Firebase's Android SDK data disclosures</a>.</p>
           <h3>Billing diagnostics and technical metadata</h3>
           <p>The included billing SDK configures a Google-operated logging transport for billing events. Inspection of Billing Library 9.1.0 and its version-matched Google data-transport 3.1.8 source and compiled code verified paths that prepare the following technical information for logging, where available:</p>
           <table>
@@ -284,7 +416,7 @@
           </table>
           <p>The country field above comes from the device's locale settings, not a GPS reading. The SIM operator code identifies a mobile operator, not a phone number or SIM serial number. A build fingerprint describes a software build, not a fingerprint scan. These findings do not establish whether other identifiers or data appear elsewhere in the complete SDK payload.</p>
           <p>The logging transport can queue encoded events and metadata in an on-device SQLite database before sending them to a configured Google HTTPS logging endpoint. Local queue storage and cleanup are separate from Google's storage after receipt. The app does not expose a separate billing-diagnostics opt-out in the reviewed source.</p>
-          <p>The billing dependencies include Google data-transport and Firebase encoding utilities. Encoding utilities and a Google logging endpoint do not establish a Firebase Analytics or Crashlytics integration. Transitive Play services location components are present, but no app-owned location API calls or location permissions were found.</p>
+          <p>The billing dependencies include Google data transport and Firebase encoding utilities. The reviewed release also includes a transitive Play services location library. The app does not declare location permissions or call a location API in the reviewed app code.</p>
           <div class="note"><strong>Verification limit:</strong> these are verified source/configuration paths, not an observation of every live request. The complete billing-event payload, any additional server-side processing, Google's version-specific retention/deletion arrangements and a user-accessible deletion route for those SDK logs have not been verified. No claim is made that billing diagnostics are anonymous, processed only in memory, or deleted by Google after a fixed period.</div>
           <p>Google handles its services under the <a href="https://policies.google.com/privacy" rel="noreferrer">Google Privacy Policy</a>. Android and Google Play may also process app-quality information, such as crashes and performance, according to your device and usage-diagnostics settings. See <a href="https://developer.android.com/google/play/vitals" rel="noreferrer">Android vitals</a>.</p>
         </section>
@@ -292,20 +424,22 @@
         <section id="sharing">
           <h2><span>06 / Your choice</span>Sharing and opening recordings</h2>
           <p>When you select a share or external-player action, the app uses Android's sharing or viewing interface and grants the selected app access to the chosen recording. This can disclose the video, its audio and accompanying file information to that app or its recipients.</p>
+          <p>For a readable interrupted recording, you can choose to export a separate copy through Android's file picker. The copy is written to the destination you select, which may be a local folder or a storage provider you use. The export leaves the original in place. A partial copy may be incomplete or unplayable.</p>
           <p>A recipient service can upload, retain or further share the content under its own rules. Shared recordings may also be accessible to gallery or media apps under Android's storage controls. Deleting a local recording does not remove copies already received by others.</p>
         </section>
 
         <section id="backup">
           <h2><span>07 / System services</span>Backups and device transfers</h2>
-          <p>Android backup is enabled. The app explicitly excludes local simulated-purchase preferences from legacy backup, cloud backup and device transfer; release builds do not use those preferences to grant paid access. Eligible recording preferences, the local history database, SDK databases and other eligible app-private files may still be included, depending on Android, your device, provider and settings. A backup or restore was not observed during this source review.</p>
+          <p>Android backup is enabled. The app's backup rules exclude the recording history database and its companion files, along with local simulated-purchase preferences, from legacy backup, cloud backup and device transfer. Recovery records are kept in Android's app-private no-backup directory. Eligible recording preferences, SDK files and other app-private data may still be backed up or transferred, depending on Android, your device, provider and settings. A backup or restore was not observed during this source review.</p>
           <p>Videos in shared storage may separately be copied by gallery/cloud-backup apps you enable. Those copies are controlled by the relevant service. Local storage does not guarantee that information stays only on the original device. See <a href="https://developer.android.com/identity/data/autobackup" rel="noreferrer">Android backup information</a>.</p>
         </section>
 
         <section id="deletion">
           <h2><span>08 / Data lifecycle</span>Retention and deletion</h2>
           <ul>
-            <li><strong>Recordings:</strong> no time-based recording-deletion schedule is configured. Use the app's Gallery delete action, or a device gallery/file manager, to remove recordings. The app attempts to remove the selected file or media item before deleting its local history entry. If deletion fails, the history entry is retained.</li>
-            <li><strong>Settings and history:</strong> these persist in app-private storage. Clearing app storage or uninstalling removes that local app data under Android's behavior. Shared videos can remain and should be checked separately.</li>
+            <li><strong>Saved recordings:</strong> the app does not schedule automatic deletion of finalized recordings. Use the app's Gallery delete action or a device gallery or file manager. The app removes the local history entry after it deletes the selected media or verifies that the media is already absent.</li>
+            <li><strong>Interrupted recordings:</strong> Android may expire unfinished media that remains pending. Where the app offers permanent deletion, it asks you to confirm the selected original and requests Android's confirmation when required. Clearing a recovery record only removes the app's record of it. Exported copies must be managed separately at their destination.</li>
+            <li><strong>Settings, history and recovery records:</strong> these are stored in app-private storage. Clearing app storage or uninstalling removes that local app data under Android's behavior. Shared videos can remain and should be checked separately.</li>
             <li><strong>Backups and recipient copies:</strong> manage deletion through the relevant backup service, receiving app or recipient. Analom Studio has no implemented remote-delete feature for those copies.</li>
             <li><strong>Google Play records:</strong> Google controls its purchase and service records. Clearing app data or uninstalling does not itself delete Google's records or cancel a subscription.</li>
             <li><strong>Logs and temporary data:</strong> the billing transport includes local event-queue cleanup and retry logic. When cleanup occurs depends on the SDK's execution and device conditions; this is not a guaranteed deletion deadline. Removing local queue data does not remove events already received by Google. Google's server-side SDK-log retention period has not been verified. Android governs its own diagnostic logs.</li>
@@ -342,7 +476,7 @@
 
         <section id="contact">
           <h2><span>13 / Get in touch</span>Updates and contact information</h2>
-          <p>Review this policy when the app's features, SDKs or data practices change. Changes to recording uploads, purchase verification, analytics or backup behavior would require a corresponding policy review and an updated effective date.</p>
+          <p>Review this policy when the app's features, SDKs or data practices change. If the app starts using a production purchase verifier, this policy will need to describe the information sent, who receives it, how it is used, and how it is kept or deleted.</p>
           <div class="contact-box">
             <strong>Analom Studio · Eimani Recorder</strong>
             <a href="mailto:analomstudio@gmail.com">analomstudio@gmail.com</a>
@@ -352,8 +486,8 @@
 
         <section id="review">
           <h2><span>14 / Transparency</span>Verification limits</h2>
-          <p>This review examined the app source, permissions, backup rules, resolved release dependencies, merged release Manifest and selected billing/transport SDK code. It did not observe live network traffic or verify the final published Android package, Google Play account configuration, service-provider retention practices or mailbox operations.</p>
-          <p><strong>This policy is effective from 21 October 2026.</strong> Its source review was updated on the same date. The support-handling targets above were supplied by the developer; they are operational commitments rather than app-automated behavior. The intended 13+ audience was supplied by the developer and has not been checked against Play Console.</p>
+          <p>The 12 November 2026 review covered the current app source, backup rules, local release metadata, merged release manifest and SDK dependency inventory for version 2.1.2, version code 7. The billing diagnostics section also uses the earlier inspection of the same Billing Library and data transport versions. Live network traffic, the Play-distributed package, Play and Firebase Console configuration, service-provider retention and mailbox operations remain unverified.</p>
+          <p><strong>The original policy took effect on 21 October 2026.</strong> Analom Studio supplied the intended 13+ audience and the targets for handling support correspondence. Play Console audience settings have not been checked. The developer handles support requests manually.</p>
           <ul>
             <li>The complete version-specific SDK event inventory and third-party server-side processing have not been independently verified through live network testing.</li>
             <li>Provider-side retention and backup deletion are governed by the relevant services; the manual support targets above do not promise deletion from their systems.</li>
@@ -368,7 +502,10 @@
 
   <footer>
     <div class="wrap footer-row">
-      <span>Analom Studio · Eimani Recorder · Privacy Policy</span>
+      <div class="footer-brand">
+        <img src="logo.png" alt="" width="30" height="30" loading="lazy">
+        <span>Analom Studio · Eimani Recorder · Privacy Policy</span>
+      </div>
       <div class="footer-links">
         <a href="mailto:analomstudio@gmail.com">Contact</a>
         <a href="https://github.com/AnalomStrom/eimani-recorder-privacy-policy" rel="noreferrer">Policy source</a>
